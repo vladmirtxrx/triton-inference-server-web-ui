@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { Model } from '@/types/model';
 import Link from 'next/link';
 import { Button, Chip, Stack, TableCell, TableRow } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
 import EditIcon from '@mui/icons-material/Edit';
 import { useRouter } from 'next/navigation';
 
@@ -56,14 +55,14 @@ function ModelItem({ model, update }: { model: Model, update: () => Promise<void
       <TableCell>{model.reason}</TableCell>
       <TableCell>
         <Stack direction="row" spacing={2}>
-          <LoadingButton
+          <Button
             onClick={handleLoad}
             variant="contained"
             disabled={isUnloading}
             loading={isLoading}
           >
             {isReady ? 'Reload' : 'Load'}
-          </LoadingButton>
+          </Button>
           {isReady && (
             <>
               <Button
@@ -74,7 +73,7 @@ function ModelItem({ model, update }: { model: Model, update: () => Promise<void
               >
                 Edit
               </Button>
-              <LoadingButton
+              <Button
                 onClick={handleUnload}
                 variant="contained"
                 color="warning"
@@ -82,7 +81,7 @@ function ModelItem({ model, update }: { model: Model, update: () => Promise<void
                 loading={isUnloading}
               >
                 Unload
-              </LoadingButton>
+              </Button>
             </>
           )}
         </Stack>

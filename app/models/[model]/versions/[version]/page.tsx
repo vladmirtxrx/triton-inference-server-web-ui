@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { Box, Button, CircularProgress, Container, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, Typography } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { useRouter } from 'next/navigation';
 import EditIcon from '@mui/icons-material/Edit';
 
@@ -58,9 +57,9 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
               >
                 Edit
               </Button>
-              <LoadingButton onClick={handleUnload} loading={isUnloading} variant="contained" color="error">
+              <Button onClick={handleUnload} loading={isUnloading} variant="contained" color="error">
                 Unload
-              </LoadingButton>
+              </Button>
             </Stack>
           </Stack>
 

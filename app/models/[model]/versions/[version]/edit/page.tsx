@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { Button, CircularProgress, Container, Stack, TextField, Typography } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { useRouter } from 'next/navigation';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
@@ -60,7 +59,7 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
             }}>
             <Typography variant="h4" component="h1">{model}</Typography>
             <Stack direction="row" spacing={2}>
-              <LoadingButton
+              <Button
                 variant="contained"
                 color="primary"
                 startIcon={<SaveIcon />}
@@ -68,7 +67,7 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
                 onClick={save}
               >
                 Save
-              </LoadingButton>
+              </Button>
               <Button
                 variant="contained"
                 color="error"
