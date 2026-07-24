@@ -42,7 +42,12 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
       {loading && <CircularProgress />}
       {!loading && config && stats && (
         <Stack spacing={4}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center"
+            }}>
             <Typography variant="h4" component="h1">{config.name}</Typography>
             <Stack direction="row" spacing={2}>
               <Button
