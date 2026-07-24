@@ -1,11 +1,12 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, use } from 'react';
 import { Box, Button, CircularProgress, Container, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
 import EditIcon from '@mui/icons-material/Edit';
 
-function ModelView({ params }: { params: { model: string, version: string } }) {
+function ModelView(props: { params: Promise<{ model: string, version: string }> }) {
+  const params = use(props.params);
   const router = useRouter();
   const { model, version } = params;
   const [config, setConfig] = useState<Record<string, any>>({});
