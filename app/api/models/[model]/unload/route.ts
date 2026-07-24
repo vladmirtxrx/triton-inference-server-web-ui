@@ -2,9 +2,9 @@ import fetchServer from "@/api/server";
 
 export async function POST(
   request: Request,
-  { params }: { params: { model: string } }
+  { params }: { params: Promise<{ model: string }> }
 ) {
-  const { model } = params;
+  const { model } = await params;
 
   try {
     const res = await fetchServer(`v2/repository/models/${model}/unload`, { method: 'POST' });

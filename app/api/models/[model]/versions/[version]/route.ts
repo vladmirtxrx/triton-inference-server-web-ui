@@ -2,9 +2,9 @@ import fetchServer from "@/api/server";
 
 export async function GET(
   request: Request,
-  { params }: { params: { model: string, version: string } }
+  { params }: { params: Promise<{ model: string, version: string }> }
 ) {
-  const { model, version } = params;
+  const { model, version } = await params;
 
   try {
     const [configRes, statsRes] = await Promise.all([
