@@ -1,12 +1,12 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, use } from 'react';
 import { Box, Button, CircularProgress, Container, Paper, Stack, Tab, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Tabs, Typography } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { useRouter } from 'next/navigation';
 import EditIcon from '@mui/icons-material/Edit';
 
-function ModelView({ params }: { params: { model: string, version: string } }) {
+function ModelView(props: { params: Promise<{ model: string, version: string }> }) {
+  const params = use(props.params);
   const router = useRouter();
   const { model, version } = params;
   const [config, setConfig] = useState<Record<string, any>>({});
@@ -42,7 +42,12 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
       {loading && <CircularProgress />}
       {!loading && config && stats && (
         <Stack spacing={4}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center"
+            }}>
             <Typography variant="h4" component="h1">{config.name}</Typography>
             <Stack direction="row" spacing={2}>
               <Button
@@ -53,9 +58,9 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
               >
                 Edit
               </Button>
-              <LoadingButton onClick={handleUnload} loading={isUnloading} variant="contained" color="error">
+              <Button onClick={handleUnload} loading={isUnloading} variant="contained" color="error">
                 Unload
-              </LoadingButton>
+              </Button>
             </Stack>
           </Stack>
 

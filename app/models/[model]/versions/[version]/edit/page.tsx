@@ -1,13 +1,13 @@
 'use client'
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, use } from 'react';
 import { Button, CircularProgress, Container, Stack, TextField, Typography } from '@mui/material';
-import LoadingButton from '@mui/lab/LoadingButton';
 import { useRouter } from 'next/navigation';
 import SaveIcon from '@mui/icons-material/Save';
 import CancelIcon from '@mui/icons-material/Cancel';
 
-function ModelView({ params }: { params: { model: string, version: string } }) {
+function ModelView(props: { params: Promise<{ model: string, version: string }> }) {
+  const params = use(props.params);
   const router = useRouter();
   const { model, version } = params;
   const [config, setConfig] = useState<string>('');
@@ -52,10 +52,15 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
       {loading && <CircularProgress />}
       {!loading && config && (
         <Stack spacing={4}>
-          <Stack direction="row" justifyContent="space-between" alignItems="center">
+          <Stack
+            direction="row"
+            sx={{
+              justifyContent: "space-between",
+              alignItems: "center"
+            }}>
             <Typography variant="h4" component="h1">{model}</Typography>
             <Stack direction="row" spacing={2}>
-              <LoadingButton
+              <Button
                 variant="contained"
                 color="primary"
                 startIcon={<SaveIcon />}
@@ -63,7 +68,7 @@ function ModelView({ params }: { params: { model: string, version: string } }) {
                 onClick={save}
               >
                 Save
-              </LoadingButton>
+              </Button>
               <Button
                 variant="contained"
                 color="error"
